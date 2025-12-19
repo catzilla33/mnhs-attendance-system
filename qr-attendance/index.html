@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student QR Attendance System</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2 class="text-center mb-4">🏫 QR Code Attendance</h2>
+
+    <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button">1. Register Student</button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" id="scan-tab" data-bs-toggle="tab" data-bs-target="#scan" type="button">2. Scan Attendance</button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" id="view-tab" data-bs-toggle="tab" data-bs-target="#view" type="button">3. View Records</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="myTabContent">
+        
+        <div class="tab-pane fade show active" id="register">
+            <div class="card p-4 shadow-sm">
+                <h4>Generate Student QR</h4>
+                <div class="mb-3">
+                    <label>Student ID</label>
+                    <input type="text" id="studentID" class="form-control" placeholder="Enter ID (e.g., 2023-001)">
+                </div>
+                <div class="mb-3">
+                    <label>Full Name</label>
+                    <input type="text" id="studentName" class="form-control" placeholder="Enter Name">
+                </div>
+                <button onclick="generateQR()" class="btn btn-primary w-100">Generate & Save</button>
+                
+                <div id="qrcode-container" class="mt-4 text-center" style="display:none;">
+                    <h5>Scan this code:</h5>
+                    <div id="qrcode"></div>
+                    <p class="mt-2 text-muted" id="qr-name-display"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="scan">
+            <div class="card p-4 shadow-sm">
+                <h4>Attendance Scanner</h4>
+                
+                <div class="mb-3">
+                    <label class="fw-bold">Select Logging Type:</label>
+                    <select id="attendanceType" class="form-select">
+                        <option value="AM_IN">🌞 AM Time In</option>
+                        <option value="AM_OUT">🍽️ AM Time Out</option>
+                        <option value="PM_IN">🌤️ PM Time In</option>
+                        <option value="PM_OUT">🏠 PM Time Out</option>
+                    </select>
+                </div>
+
+                <div id="reader"></div>
+                <div id="scanResult" class="alert alert-info mt-3" style="display:none;"></div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="view">
+            <div class="card p-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4>Attendance Logs</h4>
+                    <button onclick="clearData()" class="btn btn-danger btn-sm">Clear All Data</button>
+                </div>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Time</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTable">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
